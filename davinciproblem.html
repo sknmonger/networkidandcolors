@@ -1,0 +1,83 @@
+<html>
+<head>
+    <title>ip and colors</title>
+
+<style> 
+.p1, span {color:rgb(2, 2, 2); font-size:33px;}
+#color-ni { background-color: rgb(250, 248, 248);}
+
+
+
+
+        #color-ni2 {
+            width: 500px;
+            height: 500px;
+            background-color: rgb(40, 40, 40);
+            transition: background-color 0.5s ease;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        p {
+            color: white;
+            font-size: 33px;
+            font-family: monospace;
+            cursor: pointer;
+            margin: 10px 0;
+            user-select: none;
+        }
+        p:hover {
+            text-decoration: underline;
+        }
+    
+</style>
+</head>
+<body>
+<div id="color-ni" style=" width: 500px; height: 500px;">
+
+    <p class="p1"> Network ID partitions</p>
+    <p id="davinci" class="p1" style="cursor: default;"  onclick="colorc('davinci')">63.5.255.3</p>
+    <p id="martin" class="p1" style="cursor: default;"  onclick="colorc('martin')"> 136.158.10.247</p>
+</div>
+
+
+<div id="color-ni2">
+    <p style="cursor: default; text-decoration: none;">Network ID partitions</p>
+    <p id="davinci" onclick="changePartition('rgba(63, 5, 255, 1)')">63.5.255.3</p>
+    <p id="martin" onclick="changePartition('rgba(136, 158, 10, 1)')">136.158.10.247</p>
+</div>
+</body>
+
+<script>
+
+const get = document.getElementById('color-ni');
+const x = get;
+
+function colorc (colorset){
+
+    if (colorset ==='davinci')
+
+{
+ x.style.backgroundColor = 'rgba(63,5,255,0.3)';
+}
+
+else if ( colorset ==='martin')
+{
+x.style.backgroundColor = 'rgba(136,158,10,0.4)';
+}
+
+else {
+    x.style.backgroundColor = 'rgba(0,0,0,0.4)';
+}
+}
+    </script>
+
+
+<script>
+function changePartition(colorValue) {
+    const container = document.getElementById('color-ni2');
+    container.style.backgroundColor = colorValue;
+}
+</script>
+
+
+</html>
